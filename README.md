@@ -4,7 +4,7 @@
 
 MentorLagbe is a tuition marketplace for students and tutors in Bangladesh. Students discover and apply to tuition batches, tutors manage listings and applicants, and administrators oversee the platform.
 
-[Live demo](https://mentor-lagbe-client-one.vercel.app/) · [Client repository](https://github.com/imamrakib354/Mentor-Lagbe-Client) · [Server repository](https://github.com/imamrakib354/Mentor-Lagbe-Server)
+[Live demo](https://mentorlagbeimam.vercel.app/) ([alternate domain](https://mentor-lagbe-client-one.vercel.app/)) · [Client repository](https://github.com/imamrakib354/Mentor-Lagbe-Client) · [Server repository](https://github.com/imamrakib354/Mentor-Lagbe-Server)
 
 ![MentorLagbe homepage](./public/preview/HomePage.png)
 
@@ -46,6 +46,7 @@ Create `Mentor-Lagbe-Client/.env.local`:
 MONGODB_URI=your_mongodb_connection_string
 BETTER_AUTH_URL=http://localhost:3000
 BETTER_AUTH_SECRET=your_long_random_secret
+BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:3000
 NEXT_PUBLIC_API_BASE_URL=http://localhost:5000
 
 # Required for image uploads
@@ -59,7 +60,6 @@ GOOGLE_CLIENT_SECRET=your_google_client_secret
 STRIPE_SECRET_KEY=your_stripe_test_secret_key
 STRIPE_STUDENT_PRICE_ID=price_your_student_one_time_price
 STRIPE_TUTOR_PRICE_ID=price_your_tutor_one_time_price
-APP_URL=http://localhost:3000
 ```
 
 For Google sign-in, register `http://localhost:3000/api/auth/callback/google` as an authorized callback.
@@ -96,7 +96,7 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). Restart the relevant process after changing environment variables. The Express server loads `.env` from its working directory, so start it from the server directory.
 
-For deployment, configure environment variables in **both** projects, set `BETTER_AUTH_URL` and `APP_URL` to the deployed client origin, and set `NEXT_PUBLIC_API_BASE_URL` to the deployed API. Add the deployed Google callback when using OAuth. Never commit credentials or expose server secrets to the browser.
+For deployment, configure environment variables in **both** projects, set `BETTER_AUTH_URL` to the primary deployed client origin, and set `NEXT_PUBLIC_API_BASE_URL` to the deployed API. List every deployed domain in `BETTER_AUTH_TRUSTED_ORIGINS` (exact HTTPS origins, comma-separated); sign-in and Stripe Checkout redirects are accepted only from those origins. Add the deployed Google callback for each domain when using OAuth. Never commit credentials or expose server secrets to the browser.
 
 ## Project map
 
