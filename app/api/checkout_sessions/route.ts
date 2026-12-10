@@ -2,8 +2,14 @@ import { NextResponse } from "next/server"
 import { stripe } from "@/lib/stripe"
 import { getSession } from "@/lib/core/server"
 import { getPremiumById } from "@/lib/actions/premium"
+import { allowedOrigins } from "@/lib/origins"
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin")
+  const host = request.headers.get("host")
+  if (!origin || !allowedOrigins.includes(origin) || new URL(origin).host !== host) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 })
+  }
   const userSession = await getSession()
   const user = userSession?.user
 
@@ -23,11 +29,11 @@ export async function POST(request: Request) {
 
   try {
     if (await getPremiumById(user.id)) {
-      return NextResponse.redirect(new URL("/pricing?checkout=already-pro", request.url), 303)
+      return NextResponse.redirect(new URL("/pricing?checkout=already-pro", origin), 303)
     }
   } catch {
     // Do not create a checkout when the user's current plan cannot be verified.
-    return NextResponse.redirect(new URL("/pricing?checkout=plan-unavailable", request.url), 303)
+    return NextResponse.redirect(new URL("/pricing?checkout=plan-unavailable", origin), 303)
   }
 
   try {
@@ -40,8 +46,6 @@ export async function POST(request: Request) {
     if (!priceId) {
       throw new Error("Stripe Price ID is missing")
     }
-
-    const origin = process.env.APP_URL ?? "http://localhost:3000"
 
     const session = await stripe.checkout.sessions.create({
       line_items: [

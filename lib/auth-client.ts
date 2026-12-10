@@ -8,6 +8,7 @@ import {
 import type { auth } from "@/lib/auth"
 
 export const authClient = createAuthClient({
+  baseURL: typeof window === "undefined" ? undefined : window.location.origin,
   plugins: [
     inferAdditionalFields<typeof auth>(),
     adminClient(),

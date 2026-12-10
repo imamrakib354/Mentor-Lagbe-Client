@@ -15,7 +15,7 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mentor-lagbe-client-one.vercel.app"),
+  metadataBase: new URL("https://mentorlagbeimam.vercel.app"),
   title: { default: "MentorLagbe | Find Your Mentor", template: "%s | MentorLagbe" },
   description: "Discover tuition opportunities and connect with tutors and students across Bangladesh.",
   openGraph: {

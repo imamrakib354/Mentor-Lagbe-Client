@@ -5,13 +5,19 @@ import { APIError, createAuthMiddleware } from "better-auth/api"
 import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 import { admin,jwt } from "better-auth/plugins"
+import { allowedHosts, allowedOrigins } from "@/lib/origins"
 
 const client = new MongoClient(process.env.MONGODB_URI as string)
+const authOrigin = new URL(process.env.BETTER_AUTH_URL!).origin
 
 export const db = client.db("MentorLagbeDB")
 
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: {
+    allowedHosts,
+    protocol: "auto",
+  },
+  trustedOrigins: allowedOrigins,
 
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
@@ -88,7 +94,12 @@ export const auth = betterAuth({
       bannedUserMessage: "Your account is suspended. Please contact support.",
     }),
 
-    jwt(),
+    jwt({
+      jwt: {
+        issuer: authOrigin,
+        audience: authOrigin,
+      },
+    }),
   ],
 
   session: {
