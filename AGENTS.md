@@ -232,7 +232,7 @@ GOOGLE_CLIENT_SECRET=
 STRIPE_SECRET_KEY=            # Server only; Stripe test/live secret key
 STRIPE_STUDENT_PRICE_ID=      # One-time USD Stripe Price ID
 STRIPE_TUTOR_PRICE_ID=        # One-time USD Stripe Price ID
-APP_URL=                      # Checkout return origin; defaults to http://localhost:3000
+BETTER_AUTH_TRUSTED_ORIGINS=  # Optional; exact HTTPS origins (or http://localhost:3000), comma-separated
 ```
 
 Do not expose `IMGBB_API_KEY`, `STRIPE_SECRET_KEY`, MongoDB credentials, or
