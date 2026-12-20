@@ -2,15 +2,15 @@ import "server-only"
 
 import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
-import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 import { admin,jwt } from "better-auth/plugins"
 import { allowedHosts, allowedOrigins } from "@/lib/origins"
+import { db, mongoClient } from "@/lib/mongodb"
 
-const client = new MongoClient(process.env.MONGODB_URI as string)
 const authOrigin = new URL(process.env.BETTER_AUTH_URL!).origin
 
-export const db = client.db("MentorLagbeDB")
+// Re-exported so existing imports of `db` from "@/lib/auth" keep working.
+export { db }
 
 export const auth = betterAuth({
   baseURL: {
@@ -85,7 +85,7 @@ export const auth = betterAuth({
       : {},
 
   database: mongodbAdapter(db, {
-    client,
+    client: mongoClient,
   }),
 
   plugins: [
